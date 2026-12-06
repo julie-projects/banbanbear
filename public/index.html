@@ -20,8 +20,8 @@
   <link rel="icon" type="image/png" href="assets/icons/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/genjyuu-regular.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/genjyuu-heavy.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/img/hero.webp" imagesrcset="assets/img/hero-800.webp 800w, assets/img/hero.webp 1200w" imagesizes="(max-width:900px) 92vw, 600px">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"MovingCompany","name":"搬搬熊快速搬家","telephone":"+886-919-611-288","url":"https://banbanbear-5f84c.web.app/","image":"https://banbanbear-5f84c.web.app/assets/og.jpg","areaServed":["新竹市","新竹縣","桃園市"],"description":"新竹、桃園為主的少量搬運、單件家具、學生租屋與臨時搬運服務。"}
@@ -33,8 +33,12 @@
   <style>
     /* 搬搬熊快速搬家｜一頁式網站
        設計沿用原版 prototype（色彩、字級、圓角、陰影、區塊順序），內容依規格 docx，插圖為設計正式交件 */
+    /* 字型：GenJyuu Gothic L 源柔黑體（SIL OFL 1.1）。fonts/*.woff2 由部署流程自動抽字產生，見 tools/subset_fonts.py */
+    @font-face{font-family:"GenJyuu";src:url(fonts/genjyuu-regular.woff2) format("woff2");font-weight:400 500;font-display:swap}
+    @font-face{font-family:"GenJyuu";src:url(fonts/genjyuu-bold.woff2) format("woff2");font-weight:600 799;font-display:swap}
+    @font-face{font-family:"GenJyuu";src:url(fonts/genjyuu-heavy.woff2) format("woff2");font-weight:800 950;font-display:swap}
     :root{--cream:#fff8ea;--paper:#fffdf7;--orange:#f47d2d;--navy:#12386f;--brown:#573728;--yellow:#f6bd36;--peach:#ffe1c4;--blue:#477db5;--muted:#77675e;--white:#fff;--line:#52bd56;--shadow:0 18px 45px rgba(83,55,35,.12)}
-    *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;color:var(--brown);background:var(--paper);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.65;font-size:16px;overflow-x:clip}a{text-decoration:none;color:inherit}img{max-width:100%;display:block}
+    *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;color:var(--brown);background:var(--paper);font-family:"GenJyuu","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;line-height:1.65;font-size:16px;overflow-x:clip}a{text-decoration:none;color:inherit}img{max-width:100%;display:block}
     .wrap{width:min(1160px,calc(100% - 40px));margin:auto}.section{padding:92px 0;position:relative}.eyebrow{font-size:14px;font-weight:900;letter-spacing:.13em;color:var(--orange);text-transform:uppercase}.title{font-size:clamp(30px,5vw,52px);line-height:1.2;margin:10px 0 18px;color:var(--navy);font-weight:900;text-wrap:balance}.lead{font-size:19px;color:var(--muted);max-width:720px}
     .nav{height:76px;display:flex;align-items:center;position:sticky;top:0;z-index:30;background:rgba(255,253,247,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(87,55,40,.08)}.navin{display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;color:var(--navy);font-size:21px}.brandmark{width:48px;height:48px;object-fit:contain}.brand span{letter-spacing:.03em}.links{display:flex;gap:28px;font-weight:800;font-size:15px}.links a:hover{color:var(--orange)}
     .menu-btn{display:none;width:44px;height:44px;border:0;background:none;color:var(--navy);cursor:pointer;padding:10px}.menu-btn span{display:block;height:3px;border-radius:3px;background:currentColor;margin:5px 0}
@@ -161,7 +165,7 @@
       <path d="M238 196 Q269 158 318 156" fill="none" stroke="#573728" stroke-width="5" stroke-dasharray="10 9" stroke-linecap="round" opacity=".45"/>
       <circle cx="190" cy="220" r="46" fill="#f47d2d"/>
       <circle cx="370" cy="130" r="50" fill="#12386f"/>
-      <g font-family="Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif" font-weight="900" font-size="21" fill="#fff" text-anchor="middle" dominant-baseline="central">
+      <g font-family="GenJyuu,PingFang TC,Microsoft JhengHei,sans-serif" font-weight="900" font-size="21" fill="#fff" text-anchor="middle" dominant-baseline="central">
         <text x="190" y="220">新竹</text><text x="370" y="130">桃園</text>
       </g>
     </svg></div>
