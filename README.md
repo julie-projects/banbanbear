@@ -14,6 +14,8 @@ public/                 網站本體（Firebase 只會發布這個資料夾）
   assets/og.jpg         分享縮圖 1200×630
   assets/icons/         favicon、apple-touch-icon、PWA 圖示
   assets/img/           全部插圖（WebP）與 Logo 熊頭
+fonts/src/              源柔黑體 L（GenJyuu Gothic L）來源字型，已先縮成常用繁中字（不會發布到網站）
+tools/subset_fonts.py   部署時自動抽字，產生 public/fonts/*.woff2
 firebase.json           Hosting 設定（圖片快取 30 天、HTML 快取 5 分鐘）
 .github/workflows/      自動部署設定
 ```
@@ -31,3 +33,9 @@ firebase.json           Hosting 設定（圖片快取 30 天、HTML 快取 5 分
 - **網頁上改**：在 GitHub 打開檔案 → 鉛筆圖示編輯 → Commit changes，約 1 分鐘後網站自動更新。
 - **電腦上改**：`git pull` → 修改 → `git commit` → `git push`。
 - **緊急手動部署**：`npx firebase-tools deploy --only hosting`
+
+## 字型
+
+全站使用源柔黑體 L（SIL Open Font License 1.1，可商用）。每次部署時，`tools/subset_fonts.py` 會掃描網頁實際用到的字，
+只抽出這些字做成 `public/fonts/genjyuu-*.woff2`（每套約數十 KB），所以改文案不用手動處理字型。
+部署紀錄（Actions）裡會列出字型沒有收錄的字，這些字會改用系統字型顯示。
