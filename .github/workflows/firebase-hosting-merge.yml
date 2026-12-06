@@ -1,4 +1,4 @@
-# main 分支有新的提交時，自動部署到 Firebase Hosting（正式網站）
+# main 分支有新的提交時：先依網頁內容自動抽取字型，再部署到 Firebase Hosting（正式網站）
 name: Deploy to Firebase Hosting on merge
 on:
   push:
@@ -9,6 +9,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 產生網頁字型（只抽取網頁用到的字）
+        run: |
+          pip install fonttools brotli
+          python tools/subset_fonts.py
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
