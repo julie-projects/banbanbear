@@ -1,0 +1,17 @@
+# main 分支有新的提交時，自動部署到 Firebase Hosting（正式網站）
+name: Deploy to Firebase Hosting on merge
+on:
+  push:
+    branches:
+      - main
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_BANBANBEAR_5F84C }}
+          channelId: live
+          projectId: banbanbear-5f84c
