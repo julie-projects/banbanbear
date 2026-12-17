@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-PTL6RWJG');</script>
+  <!-- End Google Tag Manager -->
   <title>搬搬熊快速搬家｜新竹・桃園彈性搬運</title>
   <meta name="description" content="搬搬熊提供新竹、桃園為主的少量搬運、單件家具、學生租屋與臨時搬運服務。其他地區也可加入 LINE 詢問。">
   <meta property="og:title" content="搬搬熊快速搬家｜新竹・桃園彈性搬運">
@@ -26,10 +33,6 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"MovingCompany","name":"搬搬熊快速搬家","telephone":"+886-955-594-058","url":"https://banbanbear-5f84c.web.app/","image":"https://banbanbear-5f84c.web.app/assets/og.jpg","areaServed":["新竹市","新竹縣","桃園市"],"description":"新竹、桃園為主的少量搬運、單件家具、學生租屋與臨時搬運服務。"}
   </script>
-  <!-- ▼ GA4：拿到評估 ID 後取消註解並替換 G-XXXXXXX
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XXXXXXX');</script>
-  -->
   <style>
     /* 搬搬熊快速搬家｜一頁式網站
        設計沿用原版 prototype（色彩、字級、圓角、陰影、區塊順序），內容依規格 docx，插圖為設計正式交件 */
@@ -65,6 +68,9 @@
   </style>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PTL6RWJG" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <nav class="nav"><div class="wrap navin">
     <a class="brand" href="#top"><img class="brandmark" src="assets/img/logo-mark.webp" alt="" width="48" height="48"><span>搬搬熊快速搬家</span></a>
     <div class="links" id="links"><a href="#services">服務項目</a><a href="#scenes">適合情境</a><a href="#process">搬運流程</a><a href="#faq">常見問題</a></div>
@@ -249,9 +255,12 @@
     document.querySelectorAll('[data-tel]').forEach(a => a.href = tel);
     document.querySelectorAll('[data-phone]').forEach(s => s.textContent = CONFIG.phone);
 
-    // 點擊追蹤（裝 GA4 後生效）
+    // 點擊追蹤：推送到 GTM dataLayer，可在 GTM 用「自訂事件」觸發條件 click_line / click_phone
     document.querySelectorAll('[data-line],[data-tel]').forEach(a => a.addEventListener('click', () => {
-      if (window.gtag) gtag('event', a.hasAttribute('data-line') ? 'click_line' : 'click_phone');
+      (window.dataLayer = window.dataLayer || []).push({
+        event: a.hasAttribute('data-line') ? 'click_line' : 'click_phone',
+        click_location: a.closest('nav,header,section,footer,.mobile-actions')?.className.split(' ')[0] || 'page'
+      });
     }));
 
     // 手機選單
